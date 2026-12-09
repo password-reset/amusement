@@ -10,7 +10,7 @@ The technique exploits the same `externalsearchv3` API that powers the autocompl
 
 ### With config file (recommended)
 
-Set your tokens and domain in `amusement.json` once (see Config section below), then:
+Set your tokens and domain in `config.json` once (see Config section below), then:
 
 ```bash
 # Teams enum + DNS recon (most common use case)
@@ -64,7 +64,7 @@ python3 amusement.py -e 'admin@corp.com,hr@corp.com,it@corp.com' \
 
 ## Extracting bearer + refresh tokens
 
-Open Teams (PWA or https://teams.microsoft.com) in Brave/Chrome/Edge, press **F12 > Console**, paste:
+Open Teams (PWA or https://teams.cloud.microsoft) in Brave/Chrome/Edge, press **F12 > Console**, paste:
 
 ```js
 (()=>{let cid='';[sessionStorage,localStorage].forEach(s=>{for(let i=0;i<s.length;i++){let k=s.key(i);if(k.includes('accesstoken')&&k.includes('api.spaces.skype.com')){cid=k.split('|')[4]||'';let o=JSON.parse(s.getItem(k));console.log('BEARER (client_id='+cid+'):');console.log(o.secret)}}});if(!cid){console.log('No bearer found');return}[sessionStorage,localStorage].forEach(s=>{for(let i=0;i<s.length;i++){let k=s.key(i);if(k.includes('refreshtoken')&&k.includes(cid)){let o=JSON.parse(s.getItem(k));console.log('REFRESH TOKEN (client_id='+cid+'):');console.log(o.secret)}}})})()
@@ -77,11 +77,11 @@ Open Teams (PWA or https://teams.microsoft.com) in Brave/Chrome/Edge, press **F1
 
 ## Config file
 
-Drop your engagement settings in `amusement.json` (same directory as the script) to avoid passing tokens on the CLI every time:
+Drop your engagement settings in `config.json` (same directory as the script) to avoid passing tokens on the CLI every time:
 
 ```json
 {
-    "domain":        "corp.com",
+    "domain":        "example.com",
     "teams_token":   "",
     "refresh_token": "0.AVY...",
     "client_id":     "5e3ce6c0-...",

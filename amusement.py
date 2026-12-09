@@ -548,7 +548,7 @@ def teams_external_check(email, get_bearer=None, region="emea", exists_only=Fals
     return None
 
 
-CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'amusement.json')
+CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')
 
 def _load_config():
     try:
